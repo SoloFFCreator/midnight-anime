@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
-for (const file of ['lib/oauth.js', 'api/oauth/apps.js', 'api/oauth/authorize.js', 'api/oauth/token.js', 'api/oauth/userinfo.js', 'api/oauth/revoke.js', 'api/oauth/discovery.js', 'src/pages/OAuthPage.jsx', 'src/pages/OAuthAppsPage.jsx', 'src/pages/OAuthAuthorizePage.jsx']) assert.ok(existsSync(new URL(`../${file}`, import.meta.url)), `${file} exists`)
+for (const file of ['lib/oauth.js', 'api/oauth/[action].js', 'lib/oauth-endpoints/apps.js', 'lib/oauth-endpoints/authorize.js', 'lib/oauth-endpoints/token.js', 'lib/oauth-endpoints/userinfo.js', 'lib/oauth-endpoints/revoke.js', 'lib/oauth-endpoints/discovery.js', 'src/pages/OAuthPage.jsx', 'src/pages/OAuthAppsPage.jsx', 'src/pages/OAuthAuthorizePage.jsx']) assert.ok(existsSync(new URL(`../${file}`, import.meta.url)), `${file} exists`)
 const backend = read('lib/oauth.js')
 assert.match(backend, /codeChallengeMethod !== 'S256'/)
 assert.match(backend, /REDIRECT_URI_MISMATCH/)
