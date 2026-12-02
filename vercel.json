@@ -23,6 +23,10 @@
   ],
   "rewrites": [
     {
+      "source": "/api/oauth/:action",
+      "destination": "/api/oauth?action=:action"
+    },
+    {
       "source": "/share/series/:id",
       "destination": "/api/share-preview?kind=series&id=:id"
     },
