@@ -6,6 +6,7 @@ for (const file of ['lib/oauth.js', 'api/oauth.js', 'lib/oauth-endpoints/apps.js
 const backend = read('lib/oauth.js')
 assert.match(backend, /codeChallengeMethod !== 'S256'/)
 assert.match(backend, /REDIRECT_URI_MISMATCH/)
+assert.match(backend, /record\.status === 'active' \|\| record\.status == null/)
 assert.match(backend, /expiresAt: Date\.now\(\) \+ 5 \* 60 \* 1000/)
 assert.match(backend, /secretHash: digest\(clientSecret\)/)
 assert.match(read('src/pages/OAuthAppsPage.jsx'), /websiteUrl/)
