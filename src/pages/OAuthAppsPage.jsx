@@ -15,17 +15,17 @@ export default function OAuthAppsPage() {
   const [error, setError] = useState('')
   const [secret, setSecret] = useState(null)
 
-  async function request(method = 'GET', body) {
-    const token = await user.getIdToken()
+  async function request(method = 'GET', body, refreshToken = false) {
+    const token = await user.getIdToken(refreshToken)
     const response = await fetch(ENDPOINT, { method, headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }, ...(body ? { body: JSON.stringify(body) } : {}) })
     const data = await response.json().catch(() => ({}))
     if (!response.ok) throw new Error(data.error?.message || 'OAuth service request failed.')
     return data
   }
-  useEffect(() => { let active = true; if (!user) { setLoading(false); return undefined }; request().then((body) => active && setApps(body.data || [])).catch((e) => active && setError(e.message)).finally(() => active && setLoading(false)); return () => { active = false } }, [user])
+  useEffect(() => { let active = true; if (!user) { setLoading(false); return undefined }; request('GET', undefined, true).then((body) => active && setApps(body.data || [])).catch((e) => active && setError(e.message)).finally(() => active && setLoading(false)); return () => { active = false } }, [user])
   async function create(event) {
     event.preventDefault(); setSaving(true); setError(''); setSecret(null)
-    try { const body = await request('POST', { name: form.name, websiteUrl: form.websiteUrl, redirectUris: form.redirectUris.split(/\n|,/).map((item) => item.trim()).filter(Boolean), scopes: form.scopes }); setApps((items) => [...items, body.data]); setSecret(body.data.clientSecret); setForm({ name: '', websiteUrl: '', redirectUris: '', scopes: defaultScopes }) } catch (e) { setError(e.message) } finally { setSaving(false) }
+    try { const body = await request('POST', { name: form.name, websiteUrl: form.websiteUrl, redirectUris: form.redirectUris.split(/\n|,/).map((item) => item.trim()).filter(Boolean), scopes: form.scopes }); const fresh = await request('GET', undefined, true); setApps(fresh.data || []); setSecret(body.data.clientSecret); setForm({ name: '', websiteUrl: '', redirectUris: '', scopes: defaultScopes }) } catch (e) { setError(e.message) } finally { setSaving(false) }
   }
   async function rotate(clientId) { if (!window.confirm('Rotate this client secret? Existing integrations will stop working immediately.')) return; setSaving(true); setError(''); try { const body = await request('PATCH', { clientId }); setApps((items) => items.map((item) => item.clientId === clientId ? { ...item, ...body.data, clientSecret: undefined } : item)); setSecret(body.data.clientSecret) } catch (e) { setError(e.message) } finally { setSaving(false) } }
   if (!user) return <PublicPageShell eyebrow="Developer OAuth / Applications" title="Create your Midnight Anime OAuth app." intro="Sign in to register the website and callback URLs that your application is allowed to use."><div className="rounded-3xl border border-white/10 bg-white/[0.04] p-7"><Link to="/auth" state={{ from: '/oauth/apps' }} className="inline-flex rounded-full bg-or px-5 py-3 text-sm font-bold text-white">Sign in to continue</Link></div></PublicPageShell>
