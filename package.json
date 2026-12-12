@@ -10,6 +10,9 @@
     "lint": "eslint ."
   },
   "dependencies": {
+    "@material/web": "^2.5.0",
+    "@videojs/hlsjs-video": "^10.9.0",
+    "@videojs/react": "^10.9.0",
     "axios": "^1.7.7",
     "firebase": "^10.13.2",
     "firebase-admin": "^13.10.0",

@@ -11,6 +11,9 @@ import { useAuthStore } from '../store/authStore'
 import { isMovie } from '../utils/models'
 import ShareButton from '../components/ui/ShareButton'
 import { buildEpisodeSharePath } from '../utils/share'
+import '@material/web/checkbox/checkbox.js'
+import '@material/web/select/outlined-select.js'
+import '@material/web/select/select-option.js'
 
 export default function WatchPage() {
   const { id, episode } = useParams()
@@ -155,8 +158,8 @@ export default function WatchPage() {
   const shareText = `Watch ${TT(anime)} — ${episodeTitle} on Midnight Anime.`
 
   return (
-    <div className="min-h-screen bg-[radial-gradient(circle_at_90%_8%,rgba(244,117,33,.2),transparent_34%),linear-gradient(145deg,#24131d_0%,#100f18_48%,#08070c_100%)] pb-12">
-      <div className="relative w-full aspect-video bg-black shadow-2xl shadow-black/40">
+    <div className="pb-10">
+      <div className="relative w-full aspect-video bg-black">
         {streamLoading ? (
           <PlayerLoading audioTrack={audioTrack} />
         ) : streamSource ? (
@@ -166,12 +169,12 @@ export default function WatchPage() {
         )}
       </div>
 
-      <div className="px-5 pt-5 sm:px-8 sm:pt-7">
-        <h1 className="truncate font-display text-xl font-black tracking-tight text-white sm:text-3xl">{TT(anime)}</h1>
-        <p onClick={() => navigate(`/anime/${anime.id}`)} className="mt-1 cursor-pointer text-sm font-semibold text-white/50 transition hover:text-or">
+      <div className="px-4 pt-3">
+        <h1 className="text-[17px] font-extrabold text-white truncate">{TT(anime)}</h1>
+        <p onClick={() => navigate(`/anime/${anime.id}`)} className="text-[12px] text-t3 cursor-pointer">
           {isMovie(anime) ? 'Movie' : `Episode ${ep}`}
         </p>
-        <div className="mt-4 flex justify-end">
+        <div className="mt-2 flex justify-end">
           <ShareButton
             compact
             title={shareTitle}
@@ -184,29 +187,20 @@ export default function WatchPage() {
       {hindiStreams.length > 1 && (
         <div className="px-4 pt-3">
           <p className="mb-2 text-[10px] font-black uppercase tracking-[0.14em] text-t3">Available qualities</p>
-          <div className="flex flex-wrap gap-2">
-            {hindiStreams.map((source, index) => (
-              <button
-                key={source.id}
-                onClick={() => setHindiSourceIndex(index)}
-                className={`rounded-lg border px-3 py-2 text-left ${index === hindiSourceIndex ? 'border-or bg-or/15 text-white' : 'border-white/10 bg-bg2 text-t2'}`}
-              >
-                <span className="block text-[11px] font-black">{source.quality}</span>
-                <span className="block max-w-[170px] truncate text-[10px]">{source.quality || 'Auto'}</span>
-              </button>
-            ))}
-          </div>
+          <md-outlined-select label="Quality" value={String(hindiSourceIndex)} onChange={(event) => setHindiSourceIndex(Number(event.target.value))} class="watch-material-select">
+            {hindiStreams.map((source, index) => <md-select-option key={source.id} value={String(index)}>{source.quality || 'Auto'}</md-select-option>)}
+          </md-outlined-select>
         </div>
       )}
 
       {!isMovie(anime) && (
-        <div className="mx-5 mt-5 flex items-center justify-between border-y border-white/[.08] py-4 sm:mx-8">
-          <button disabled={ep <= 1} onClick={() => navigate(`/watch/${animeId}/${ep - 1}`)} className={`flex items-center gap-1.5 text-sm font-bold transition ${ep > 1 ? 'text-white/65 hover:text-white' : 'text-white/20'}`}>
+        <div className="flex items-center justify-between px-4 py-2">
+          <button disabled={ep <= 1} onClick={() => navigate(`/watch/${animeId}/${ep - 1}`)} className={`flex items-center gap-1 text-[13px] font-bold ${ep > 1 ? 'text-t2' : 'text-t4'}`}>
             <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2"><path d="M15 18l-6-6 6-6" /></svg>
             Previous
           </button>
-          <span className="font-display text-sm font-black text-white sm:text-base">Episode {ep}</span>
-          <button disabled={ep >= total} onClick={() => navigate(`/watch/${animeId}/${ep + 1}`)} className={`flex items-center gap-1.5 text-sm font-bold transition ${ep < total ? 'text-white/65 hover:text-white' : 'text-white/20'}`}>
+          <span className="text-[13px] font-black text-white">Episode {ep}</span>
+          <button disabled={ep >= total} onClick={() => navigate(`/watch/${animeId}/${ep + 1}`)} className={`flex items-center gap-1 text-[13px] font-bold ${ep < total ? 'text-t2' : 'text-t4'}`}>
             Next
             <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2"><path d="M9 18l6-6-6-6" /></svg>
           </button>
@@ -221,22 +215,22 @@ export default function WatchPage() {
         </div>
       )}
 
-      <div className="mx-5 mt-5 flex items-center justify-between gap-4 sm:mx-8">
-        <div className="flex rounded-full border border-white/[.06] bg-black/35 p-1">
+      <div className="flex items-center justify-between px-4 py-2">
+        <div className="flex bg-bg2 rounded-full p-0.5">
           {['SUB', 'DUB', 'HIN'].map((track) => (
-            <button key={track} onClick={() => changeAudio(track)} className={`rounded-full px-4 py-2 text-xs font-black transition sm:px-6 ${audioTrack === track ? 'bg-or text-white shadow-lg shadow-or/20' : 'text-white/45 hover:text-white'}`}>
+            <button key={track} onClick={() => changeAudio(track)} className={`px-4 py-1.5 rounded-full text-[12px] font-black ${audioTrack === track ? 'bg-or text-white' : 'text-t3'}`}>
               {track}
             </button>
           ))}
         </div>
-        <label className="flex cursor-pointer items-center gap-2 text-xs font-semibold text-white/50">
-          Auto-play
-          <input type="checkbox" checked={autoPlayNext} onChange={(event) => setAutoPlayNext(event.target.checked)} className="h-4 w-4 accent-or" />
+        <label className="flex items-center gap-2 text-[12px] text-t3">
+          <md-checkbox checked={autoPlayNext} onChange={(event) => setAutoPlayNext(event.target.checked)} />
+          Auto-play next
         </label>
       </div>
 
-      <div className="mx-5 mt-7 flex items-center gap-2.5 sm:mx-8">
-        <span className="text-xs text-white/50">Rate this episode:</span>
+      <div className="flex items-center gap-2.5 px-4 py-3">
+        <span className="text-[12px] text-t3">Rate this episode:</span>
         <RatingBtn active={userRating === 1} count={ratings.likes} color="text-or" disabled={ratingBusy} onClick={() => handleRating(1)} icon="up" />
         <RatingBtn active={userRating === -1} count={ratings.dislikes} color="text-red" disabled={ratingBusy} onClick={() => handleRating(-1)} icon="down" />
         {ratingMessage && <span role="status" className="text-[11px] font-semibold text-t3">{ratingMessage}</span>}
