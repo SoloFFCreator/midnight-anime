@@ -1,33 +1,19 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { HlsJsVideo } from '@videojs/react/media/hlsjs-video'
 import { VideoPlayer, VideoSkin } from '@videojs/react/video'
-import '@material/web/select/outlined-select.js'
-import '@material/web/select/select-option.js'
 import '@material/web/button/filled-button.js'
 
 function Icon({ name, className = 'h-5 w-5' }) {
   const paths = {
     retry: <path d="M20 11a8 8 0 1 0 2 5.3M20 4v7h-7" />,
-    captions: <><path d="M4 5h16v14H4z" /><path d="M8 10h3M13 10h3M8 14h2M12 14h4" /></>,
   }
   return <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">{paths[name]}</svg>
-}
-
-function setTrackMode(video, selectedId) {
-  const textTracks = video?.textTracks
-  if (!textTracks) return
-  for (let index = 0; index < textTracks.length; index += 1) {
-    const track = textTracks[index]
-    track.mode = selectedId !== 'off' && track.id === selectedId ? 'showing' : 'disabled'
-  }
 }
 
 export default function DirectMediaPlayer({ source, subtitleTracks = [], onRetry, onEnded }) {
   const videoRef = useRef(null)
   const [error, setError] = useState('')
   const [buffering, setBuffering] = useState(true)
-  const [subtitleTrack, setSubtitleTrack] = useState('off')
-  const [playbackRate, setPlaybackRate] = useState(1)
 
   const hlsSource = useMemo(() => {
     if (!source?.url) return null
@@ -55,8 +41,6 @@ export default function DirectMediaPlayer({ source, subtitleTracks = [], onRetry
     if (!video || !hlsSource) return undefined
     setError('')
     setBuffering(true)
-    setSubtitleTrack('off')
-    video.playbackRate = playbackRate
     const onLoadedMetadata = () => setBuffering(false)
     const onPlaying = () => setBuffering(false)
     const onWaiting = () => setBuffering(true)
@@ -74,7 +58,7 @@ export default function DirectMediaPlayer({ source, subtitleTracks = [], onRetry
       video.removeEventListener('ended', onEndedInternal)
       video.removeEventListener('error', onVideoError)
     }
-  }, [hlsSource, onEnded, playbackRate])
+  }, [hlsSource, onEnded])
 
   useEffect(() => {
     const video = videoRef.current
@@ -89,22 +73,6 @@ export default function DirectMediaPlayer({ source, subtitleTracks = [], onRetry
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [hlsSource])
-
-  useEffect(() => {
-    setTrackMode(videoRef.current, subtitleTrack)
-  }, [subtitleTrack, subtitleTracks])
-
-  function changeSubtitle(event) {
-    const value = event.target.value || 'off'
-    setSubtitleTrack(value)
-    setTrackMode(videoRef.current, value)
-  }
-
-  function changeSpeed(event) {
-    const value = Number(event.target.value || 1)
-    setPlaybackRate(value)
-    if (videoRef.current) videoRef.current.playbackRate = value
-  }
 
   if (!hlsSource) return null
 
@@ -130,15 +98,6 @@ export default function DirectMediaPlayer({ source, subtitleTracks = [], onRetry
         </div>
       )}
 
-      <div className="absolute bottom-14 right-3 z-10 flex max-w-[calc(100%-1.5rem)] items-center gap-2 rounded-xl bg-black/70 p-2 backdrop-blur-md sm:right-5">
-        {subtitleTracks.length > 0 && <md-outlined-select label="Subtitles" value={subtitleTrack} onChange={changeSubtitle} class="player-material-select">
-          <md-select-option value="off">Off</md-select-option>
-          {subtitleTracks.map((track) => <md-select-option key={track.id} value={track.id}>{track.label}</md-select-option>)}
-        </md-outlined-select>}
-        <md-outlined-select label="Speed" value={String(playbackRate)} onChange={changeSpeed} class="player-material-select player-speed-select">
-          {[0.75, 1, 1.25, 1.5, 2].map((rate) => <md-select-option key={rate} value={String(rate)}>{rate}x</md-select-option>)}
-        </md-outlined-select>
-      </div>
     </div>
   )
 }
