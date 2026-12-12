@@ -198,21 +198,31 @@ export default function LandingPage() {
 
       {/* Footer */}
       <footer className="border-t border-white/[0.06] py-12 px-5 sm:px-8">
-        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
-          <div className="flex items-center gap-2.5">
-            <img src="/midnight-anime-logo.svg" alt="Midnight Anime" className="w-7 h-7 rounded-lg" />
-            <span className="font-display font-bold text-[14px]">Midnight<span className="text-or">Anime</span></span>
+        <div className="max-w-6xl mx-auto">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div className="flex items-center gap-2.5">
+              <img src="/midnight-anime-logo.svg" alt="Midnight Anime" className="w-7 h-7 rounded-lg" />
+              <span className="font-display font-bold text-[14px]">Midnight<span className="text-or">Anime</span></span>
+            </div>
+            <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3 text-[13px] text-white/50">
+              <Link to="/news" className="hover:text-white transition-colors">Updates</Link>
+              <Link to="/wiki" className="hover:text-white transition-colors">Wiki</Link>
+              <Link to="/about" className="hover:text-white transition-colors">About</Link>
+              <Link to="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
+              <Link to="/terms" className="hover:text-white transition-colors">Terms of Service</Link>
+              <button onClick={openApp} className="hover:text-white transition-colors">Open App</button>
+            </div>
           </div>
-          <div className="flex items-center gap-6 text-[13px] text-white/50">
-            <Link to="/news" className="hover:text-white transition-colors">Updates</Link>
-            <Link to="/wiki" className="hover:text-white transition-colors">Wiki</Link>
-            <Link to="/about" className="hover:text-white transition-colors">About</Link>
-            <Link to="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
-            <Link to="/terms" className="hover:text-white transition-colors">Terms of Service</Link>
-            <a href="https://midnightsocial.bond/profile/@montyx" target="_blank" rel="noopener noreferrer" aria-label="Follow @midnightanime on Midnight Social"><img src="https://midnightsocial.bond/midnight-social-icon-white.svg" width="32" height="32" alt="Midnight Social" style={{ display: 'inline-block', verticalAlign: 'middle' }} /></a>
-            <button onClick={openApp} className="hover:text-white transition-colors">Open App</button>
+          <div className="mt-7 flex flex-col items-center justify-between gap-4 border-t border-white/[0.06] pt-6 sm:flex-row">
+            <div className="text-center sm:text-left">
+              <p className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-white/45">Social media contact</p>
+              <p className="mt-1 text-[13px] text-white/65">Follow @midnightanime on Midnight Social</p>
+            </div>
+            <a href="https://midnightsocial.bond/profile/@montyx" target="_blank" rel="noopener noreferrer" aria-label="Follow @midnightanime on Midnight Social" className="inline-flex items-center justify-center rounded-full border border-white/10 bg-white/[0.04] p-2 transition hover:border-or/40 hover:bg-or/10">
+              <img src="https://midnightsocial.bond/midnight-social-icon-white.svg" width="32" height="32" alt="Midnight Social" style={{ display: 'inline-block', verticalAlign: 'middle' }} />
+            </a>
+            <p className="text-[12px] text-white/30">© Midnight Anime, LLC</p>
           </div>
-          <p className="text-[12px] text-white/30">© Midnight Anime, LLC</p>
         </div>
       </footer>
     </div>

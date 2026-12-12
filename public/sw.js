@@ -1,5 +1,12 @@
-const CACHE_NAME = 'midnight-anime-shell-v1'
+const CACHE_NAME = 'midnight-anime-shell-v2'
 const APP_SHELL = ['/', '/app', '/manifest.webmanifest', '/midnight-anime-logo.svg']
+
+function hasExpectedAssetType(url, response) {
+  const type = response.headers.get('content-type') || ''
+  if (url.pathname.endsWith('.css')) return /^text\/css(?:;|$)/i.test(type)
+  if (/\.(?:m?js)$/i.test(url.pathname)) return /(?:java|ecma)script/i.test(type)
+  return true
+}
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()))
@@ -19,11 +26,16 @@ self.addEventListener('fetch', (event) => {
     return
   }
 
-  event.respondWith(caches.match(event.request).then((cached) => cached || fetch(event.request).then((response) => {
-    if (response.ok && response.type === 'basic') {
-      const copy = response.clone()
-      caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy))
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE_NAME)
+    const cached = await cache.match(event.request)
+    if (cached && hasExpectedAssetType(requestUrl, cached)) return cached
+    if (cached) await cache.delete(event.request)
+
+    const response = await fetch(event.request)
+    if (response.ok && response.type === 'basic' && hasExpectedAssetType(requestUrl, response)) {
+      await cache.put(event.request, response.clone())
     }
     return response
-  })))
+  })())
 })
