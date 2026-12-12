@@ -111,12 +111,13 @@ export default function DirectMediaPlayer({ source, subtitleTracks = [], onRetry
   return (
     <div className="relative h-full w-full overflow-hidden bg-black text-white">
       <VideoPlayer className="midnight-video-player h-full w-full" controls>
-        <VideoSkin />
-        <HlsJsVideo ref={videoRef} source={hlsSource} playsInline preload="metadata">
-          {subtitleTracks.map((track) => (
-            <track key={track.id} id={track.id} kind={track.kind || 'subtitles'} label={track.label} srcLang={track.language || 'en'} src={track.src} default={Boolean(track.default)} />
-          ))}
-        </HlsJsVideo>
+        <VideoSkin>
+          <HlsJsVideo ref={videoRef} source={hlsSource} playsInline preload="metadata">
+            {subtitleTracks.map((track) => (
+              <track key={track.id} id={track.id} kind={track.kind || 'subtitles'} label={track.label} srcLang={track.language || 'en'} src={track.src} default={Boolean(track.default)} />
+            ))}
+          </HlsJsVideo>
+        </VideoSkin>
       </VideoPlayer>
 
       {buffering && !error && <div className="pointer-events-none absolute inset-0 flex items-center justify-center"><div className="h-10 w-10 animate-spin rounded-full border-2 border-white/25 border-t-or" /></div>}
