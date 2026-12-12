@@ -198,11 +198,11 @@ export default function DirectMediaPlayer({ source, subtitleTracks = [], onRetry
   const bufferedPercent = duration ? Math.min(100, (buffered / duration) * 100) : 0
 
   return (
-    <div className="group relative h-full w-full overflow-hidden bg-black text-white select-none" onMouseMove={revealControls} onTouchStart={revealControls}>
+    <div className="group relative h-full w-full overflow-hidden bg-black text-white select-none" onMouseMove={revealControls} onTouchStart={revealControls} onClick={revealControls}>
       <video ref={videoRef} className="absolute inset-0 h-full w-full cursor-pointer object-contain" playsInline crossOrigin="anonymous" onClick={togglePlay}>
         {subtitleTracks.map((track) => <track key={track.id} id={track.id} kind="subtitles" label={track.label} srcLang={track.language} src={track.src} />)}
       </video>
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/95" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/25 via-transparent via-45% to-black/95" />
 
       {buffering && !error && <div className="absolute inset-0 flex items-center justify-center"><div className="h-10 w-10 animate-spin rounded-full border-2 border-white/25 border-t-or" /></div>}
 
@@ -214,25 +214,29 @@ export default function DirectMediaPlayer({ source, subtitleTracks = [], onRetry
         </div>
       )}
 
-      {!playing && !buffering && !error && <button type="button" onClick={togglePlay} aria-label="Play video" className="absolute inset-0 m-auto flex h-16 w-16 items-center justify-center rounded-full bg-or/95 text-white shadow-[0_8px_35px_rgba(244,117,33,.35)] transition hover:scale-105"><Icon name="play" className="ml-1 h-7 w-7 fill-current" /></button>}
+      {!buffering && !error && <div className={`pointer-events-none absolute inset-0 flex items-center justify-center transition-opacity duration-300 ${controlsVisible ? 'opacity-100' : 'opacity-0'}`}>
+        <button type="button" onClick={togglePlay} aria-label={playing ? 'Pause video' : 'Play video'} className="pointer-events-auto flex h-[68px] w-[68px] items-center justify-center rounded-full border border-white/20 bg-or/95 text-white shadow-[0_8px_35px_rgba(244,117,33,.35)] transition hover:scale-105 active:scale-95 sm:h-20 sm:w-20">
+          <Icon name={playing ? 'pause' : 'play'} className={`${playing ? '' : 'ml-1'} h-7 w-7 fill-current sm:h-8 sm:w-8`} />
+        </button>
+      </div>}
 
-      {!error && <div className={`absolute bottom-0 left-0 right-0 px-3 pb-2 pt-14 transition-opacity duration-300 sm:px-5 sm:pb-4 ${controlsVisible ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'}`}>
-        <div className="relative mb-2 h-1.5 w-full rounded-full bg-white/20">
+      {!error && <div className={`absolute bottom-0 left-0 right-0 px-4 pb-3 pt-20 transition-opacity duration-300 sm:px-6 sm:pb-5 ${controlsVisible ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'}`}>
+        <div className="relative mb-3 h-2 w-full rounded-full bg-white/25">
           <div className="absolute inset-y-0 left-0 rounded-full bg-white/25" style={{ width: `${bufferedPercent}%` }} />
-          <div className="absolute inset-y-0 left-0 rounded-full bg-or" style={{ width: `${progressPercent}%` }} />
-          <input aria-label="Seek video" type="range" min="0" max={duration || 0} step="0.1" value={Math.min(currentTime, duration || 0)} onChange={(event) => seekTo(event.target.value)} className="absolute -top-2 h-5 w-full cursor-pointer opacity-0" />
+          <div className="absolute inset-y-0 left-0 rounded-full bg-or shadow-[0_0_12px_rgba(244,117,33,.5)]" style={{ width: `${progressPercent}%` }} />
+          <input aria-label="Seek video" type="range" min="0" max={duration || 0} step="0.1" value={Math.min(currentTime, duration || 0)} onChange={(event) => seekTo(event.target.value)} className="absolute -top-2 h-6 w-full cursor-pointer opacity-0" />
         </div>
-        <div className="flex items-center gap-1 sm:gap-2">
-          <ControlButton label={playing ? 'Pause' : 'Play'} onClick={togglePlay}><Icon name={playing ? 'pause' : 'play'} className="h-4 w-4 fill-current" /></ControlButton>
-          <ControlButton label="Back 10 seconds" onClick={() => seekBy(-10)}><Icon name="back" className="h-4 w-4" /><span className="sr-only">10</span></ControlButton>
-          <ControlButton label="Forward 10 seconds" onClick={() => seekBy(10)}><Icon name="forward" className="h-4 w-4" /><span className="sr-only">10</span></ControlButton>
-          <ControlButton label={volume > 0 ? 'Mute' : 'Unmute'} onClick={() => setVolume((value) => (value > 0 ? 0 : 1))}><Icon name={volume > 0 ? 'volume' : 'mute'} className="h-4 w-4" /></ControlButton>
+        <div className="flex items-center gap-1.5 sm:gap-2">
+          <ControlButton label={playing ? 'Pause' : 'Play'} onClick={togglePlay} className="bg-black/25"><Icon name={playing ? 'pause' : 'play'} className="h-4 w-4 fill-current sm:h-5 sm:w-5" /></ControlButton>
+          <ControlButton label="Back 10 seconds" onClick={() => seekBy(-10)} className="bg-black/25"><Icon name="back" className="h-5 w-5 sm:h-6 sm:w-6" /><span className="sr-only">10</span></ControlButton>
+          <ControlButton label="Forward 10 seconds" onClick={() => seekBy(10)} className="bg-black/25"><Icon name="forward" className="h-5 w-5 sm:h-6 sm:w-6" /><span className="sr-only">10</span></ControlButton>
+          <ControlButton label={volume > 0 ? 'Mute' : 'Unmute'} onClick={() => setVolume((value) => (value > 0 ? 0 : 1))} className="bg-black/25"><Icon name={volume > 0 ? 'volume' : 'mute'} className="h-5 w-5 sm:h-6 sm:w-6" /></ControlButton>
           <input aria-label="Volume" type="range" min="0" max="1" step="0.05" value={volume} onChange={(event) => setVolume(Number(event.target.value))} className="hidden h-1 w-16 cursor-pointer accent-or sm:block" />
-          <span className="ml-1 text-[10px] font-semibold tabular-nums text-white/70 sm:text-[11px]">{formatTime(currentTime)} / {formatTime(duration)}</span>
+          <span className="ml-1 text-[11px] font-semibold tabular-nums text-white/80 sm:text-xs">{formatTime(currentTime)} / {formatTime(duration)}</span>
           <div className="ml-auto flex items-center gap-1.5">
-            {subtitleTracks.length > 0 && <select aria-label="Subtitles" value={subtitleTrack} onChange={(event) => setSubtitleTrack(event.target.value)} className="max-w-[120px] rounded-md border border-white/10 bg-black/45 px-1.5 py-1 text-[10px] font-bold text-white outline-none hover:border-white/25"><option value="off">Subtitles off</option>{subtitleTracks.map((track) => <option key={track.id} value={track.id}>{track.label}</option>)}</select>}
-            <select aria-label="Playback speed" value={playbackRate} onChange={(event) => setPlaybackRate(Number(event.target.value))} className="rounded-md border border-white/10 bg-black/45 px-1.5 py-1 text-[10px] font-bold text-white outline-none hover:border-white/25">{[0.75, 1, 1.25, 1.5, 2].map((rate) => <option key={rate} value={rate}>{rate}x</option>)}</select>
-            <ControlButton label="Fullscreen" onClick={toggleFullscreen}><Icon name="fullscreen" className="h-4 w-4" /></ControlButton>
+            {subtitleTracks.length > 0 && <select aria-label="Subtitles" value={subtitleTrack} onChange={(event) => setSubtitleTrack(event.target.value)} className="max-w-[120px] rounded-lg border border-white/15 bg-black/55 px-2 py-2 text-[10px] font-bold text-white outline-none hover:border-or"><option value="off">CC off</option>{subtitleTracks.map((track) => <option key={track.id} value={track.id}>{track.label}</option>)}</select>}
+            <select aria-label="Playback speed" value={playbackRate} onChange={(event) => setPlaybackRate(Number(event.target.value))} className="rounded-lg border border-white/15 bg-black/55 px-2 py-2 text-[10px] font-bold text-white outline-none hover:border-or">{[0.75, 1, 1.25, 1.5, 2].map((rate) => <option key={rate} value={rate}>{rate}x</option>)}</select>
+            <ControlButton label="Fullscreen" onClick={toggleFullscreen} className="bg-black/25"><Icon name="fullscreen" className="h-5 w-5 sm:h-6 sm:w-6" /></ControlButton>
           </div>
         </div>
       </div>}
