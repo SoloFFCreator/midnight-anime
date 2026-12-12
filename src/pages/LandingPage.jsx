@@ -209,6 +209,7 @@ export default function LandingPage() {
             <Link to="/about" className="hover:text-white transition-colors">About</Link>
             <Link to="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
             <Link to="/terms" className="hover:text-white transition-colors">Terms of Service</Link>
+            <a href="https://midnightsocial.bond/profile/@montyx" target="_blank" rel="noopener noreferrer" aria-label="Follow @midnightanime on Midnight Social"><img src="https://midnightsocial.bond/midnight-social-icon-white.svg" width="32" height="32" alt="Midnight Social" style={{ display: 'inline-block', verticalAlign: 'middle' }} /></a>
             <button onClick={openApp} className="hover:text-white transition-colors">Open App</button>
           </div>
           <p className="text-[12px] text-white/30">© Midnight Anime, LLC</p>
