@@ -218,7 +218,7 @@ export default function LandingPage() {
               <p className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-white/45">Social media contact</p>
               <p className="mt-1 text-[13px] text-white/65">Follow @midnightanime on Midnight Social</p>
             </div>
-            <a href="https://midnightsocial.bond/profile/@montyx" target="_blank" rel="noopener noreferrer" aria-label="Follow @midnightanime on Midnight Social" className="inline-flex items-center justify-center rounded-full border border-white/10 bg-white/[0.04] p-2 transition hover:border-or/40 hover:bg-or/10">
+            <a href="https://midnightsocial.bond/profile/@midnightanime" target="_blank" rel="noopener noreferrer" aria-label="Follow @midnightanime on Midnight Social" className="inline-flex items-center justify-center rounded-full border border-white/10 bg-white/[0.04] p-2 transition hover:border-or/40 hover:bg-or/10">
               <img src="https://midnightsocial.bond/midnight-social-icon-white.svg" width="32" height="32" alt="Midnight Social" style={{ display: 'inline-block', verticalAlign: 'middle' }} />
             </a>
             <p className="text-[12px] text-white/30">© Midnight Anime, LLC</p>
