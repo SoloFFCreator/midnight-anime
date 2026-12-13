@@ -23,6 +23,7 @@ import NewsPage from './pages/NewsPage'
 import WikiPage from './pages/WikiPage'
 import AboutPage from './pages/AboutPage'
 import NewsAnimeDetailPage from './pages/NewsAnimeDetailPage'
+import EcosystemAnnouncementPage from './pages/EcosystemAnnouncementPage'
 import ApiPage from './pages/ApiPage'
 import ApiKeyPage from './pages/ApiKeyPage'
 import CliLoginPage from './pages/CliLoginPage'
@@ -67,7 +68,7 @@ export default function App() {
   }, [user])
 
   const isFullScreenRoute = location.pathname.startsWith('/recommend/')
-  const isPublicRoute = ['/', '/download', '/privacy', '/terms', '/news', '/wiki', '/about', '/api', '/api/keys', '/oauth', '/oauth/apps', '/oauth/authorize', '/cli/login'].includes(location.pathname) || location.pathname.startsWith('/news/anime/')
+  const isPublicRoute = ['/', '/download', '/privacy', '/terms', '/news', '/news/platforms', '/wiki', '/about', '/api', '/api/keys', '/oauth', '/oauth/apps', '/oauth/authorize', '/cli/login'].includes(location.pathname) || location.pathname.startsWith('/news/anime/')
   const showAppChrome = !isPublicRoute && !isFullScreenRoute
 
   return (
@@ -84,6 +85,7 @@ export default function App() {
           <Route path="/privacy" element={<LegalPage kind="privacy" />} />
           <Route path="/terms" element={<LegalPage kind="terms" />} />
           <Route path="/news" element={<NewsPage />} />
+          <Route path="/news/platforms" element={<EcosystemAnnouncementPage />} />
           <Route path="/news/anime/:id" element={<NewsAnimeDetailPage />} />
           <Route path="/wiki" element={<WikiPage />} />
           <Route path="/about" element={<AboutPage />} />

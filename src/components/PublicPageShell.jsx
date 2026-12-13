@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 
 const links = [
   { to: '/news', label: 'Anime Updates' },
+  { to: '/news/platforms', label: 'The ecosystem' },
   { to: '/wiki', label: 'Wiki' },
   { to: '/about', label: 'About' },
   { to: '/api', label: 'API' },
