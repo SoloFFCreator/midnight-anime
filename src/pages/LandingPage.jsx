@@ -103,6 +103,23 @@ export default function LandingPage() {
         </div>
       </section>
 
+      {/* Connected platforms announcement */}
+      <section aria-labelledby="platform-announcement" className="px-5 py-10 sm:px-8">
+        <div className="mx-auto max-w-6xl rounded-3xl border border-or/25 bg-gradient-to-br from-or/10 via-white/[0.03] to-transparent p-6 sm:p-9">
+          <div className="grid gap-6 sm:grid-cols-[1fr_auto] sm:items-center">
+            <div>
+              <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-or">Connected-platform update</p>
+              <h2 id="platform-announcement" className="mt-3 font-display text-2xl font-black tracking-tight sm:text-3xl">Two platforms. One connected community.</h2>
+              <p className="mt-4 max-w-3xl text-sm leading-relaxed text-white/60">Midnight Anime and Midnight Social are companion platforms in the same connected ecosystem. Discover and watch anime on Midnight Anime, then connect with fans, share favorites, and follow creators on Midnight Social. Official links make it easy to move between both experiences.</p>
+            </div>
+            <a href="https://midnightsocial.bond/profile/@midnightanime" target="_blank" rel="noopener noreferrer" aria-label="Visit the @midnightanime profile on Midnight Social" className="inline-flex w-fit items-center gap-2 rounded-full bg-or px-5 py-3 text-sm font-bold text-white transition hover:bg-[#ff8126]">
+              <span>Visit Midnight Social</span>
+              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" /></svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
       <section className="px-5 py-12 sm:px-8">
         <div className="mx-auto max-w-6xl rounded-3xl border border-or/20 bg-or/[0.06] p-6 sm:p-8">
           <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-or">Official distribution & responsible use</p>
